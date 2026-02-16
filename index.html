@@ -3,80 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Stark Mining App</title>
+    <title>Stark Mining</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         body { font-family: 'Segoe UI', sans-serif; background: #000; color: #fff; margin: 0; overflow: hidden; user-select: none; }
         .app-container { display: flex; flex-direction: column; height: 100vh; align-items: center; justify-content: space-between; padding: 20px; box-sizing: border-box; background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%); }
-        .header { width: 100%; display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.05); padding: 12px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); }
-        .balance-value { font-size: 50px; font-weight: 800; color: #ff9900; text-shadow: 0 0 20px rgba(255,153,0,0.4); margin-top: 10px; }
-        .mining-area { position: relative; width: 280px; height: 280px; display: flex; align-items: center; justify-content: center; }
-        .cat-character { width: 100%; filter: drop-shadow(0 0 30px rgba(255,153,0,0.3)); transition: transform 0.05s; cursor: pointer; }
-        .cat-character:active { transform: scale(0.92); }
-        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; width: 100%; margin-bottom: 70px; }
-        .stat-card { background: rgba(255,255,255,0.05); padding: 15px; border-radius: 12px; text-align: center; border: 1px solid rgba(255,255,255,0.1); }
-        .nav-bar { position: fixed; bottom: 10px; width: 92%; background: #111; display: flex; justify-content: space-around; padding: 15px; border-radius: 20px; border: 1px solid #333; }
+        .balance-value { font-size: 48px; font-weight: 800; color: #ff9900; text-shadow: 0 0 20px rgba(255,153,0,0.3); margin-top: 10px; }
+        .mining-area { position: relative; width: 250px; height: 250px; display: flex; align-items: center; justify-content: center; }
+        #cat-btn { width: 100%; height: 100%; background: url('https://static.vecteezy.com/system/resources/previews/035/534/265/non_2x/ai-generated-ninja-cat-in-the-style-of-a-cyberpunk-character-on-transparent-background-png.png') no-repeat center; background-size: contain; transition: transform 0.05s; cursor: pointer; filter: drop-shadow(0 0 20px rgba(255,153,0,0.3)); }
+        #cat-btn:active { transform: scale(0.9); }
+        .nav-bar { width: 95%; background: rgba(30,30,30,0.9); display: flex; justify-content: space-around; padding: 15px; border-radius: 20px; margin-bottom: 10px; border: 1px solid #333; }
+        .nav-item { text-align: center; font-size: 12px; color: #888; cursor: pointer; }
+        .nav-item.active { color: #ff9900; }
     </style>
 </head>
 <body>
     <div class="app-container">
-        <div class="header">
-            <span>Stark Team 🚀</span>
-            <div style="background:#222; padding:5px 10px; border-radius:8px; font-size:12px; color:#ff9900; border:1px solid #ff9900;">LVL 1</div>
-        </div>
-
-        <div style="text-align:center;">
-            <div style="color:#888; font-size:14px; letter-spacing:1px;">HISOBINGIZ</div>
+        <div style="text-align: center;">
+            <div style="color: #888; font-size: 14px;">HISOBINGIZ</div>
             <div class="balance-value" id="balance">0.00</div>
         </div>
 
         <div class="mining-area">
-            <img src="https://static.vecteezy.com/system/resources/previews/035/534/265/non_2x/ai-generated-ninja-cat-in-the-style-of-a-cyberpunk-character-on-transparent-background-png.png" class="cat-character" id="cat-btn">
+            <div id="cat-btn"></div>
         </div>
 
-        <div class="stats-grid">
-            <div class="stat-card">⚡️ 5000 / 5000<br><small style="color:#888;">Quvvat</small></div>
-            <div class="stat-card">💎 +1000<br><small style="color:#888;">Soatiga</small></div>
+        <div style="display: flex; gap: 20px; width: 100%;">
+            <div style="flex:1; background:#1a1a1a; padding:15px; border-radius:15px; text-align:center;">
+                <small>⚡️ Quvvat</small><br><b>5000/5000</b>
+            </div>
+            <div style="flex:1; background:#1a1a1a; padding:15px; border-radius:15px; text-align:center;">
+                <small>💎 Soatiga</small><br><b>+1000</b>
+            </div>
         </div>
 
         <div class="nav-bar">
-            <div style="color:#ff9900;">⛏ Mining</div>
-            <div style="color:#888;">📋 Vazifa</div>
-            <div style="color:#888;">👥 Do'stlar</div>
+            <div class="nav-item active">💰<br>Mining</div>
+            <div class="nav-item" onclick="showSoon()">📋<br>Vazifalar</div>
+            <div class="nav-item" onclick="showSoon()">👥<br>Do'stlar</div>
         </div>
     </div>
 
     <script>
         let tg = window.Telegram.WebApp;
         tg.expand();
+        
         let balance = 0;
         const balEl = document.getElementById('balance');
-        
+
+        // Mushukchani bosganda
         document.getElementById('cat-btn').addEventListener('click', (e) => {
             balance += 0.01;
             balEl.innerText = balance.toFixed(2);
-            tg.HapticFeedback.impactOccurred('light');
+            tg.HapticFeedback.impactOccurred('medium');
             
-            // Tap effekti (kichik +0.01 yozuvi chiqishi)
-            const x = e.clientX; const y = e.clientY;
-            const text = document.createElement('div');
-            text.innerText = '+0.01';
-            text.style.position = 'absolute';
-            text.style.left = x + 'px';
-            text.style.top = y + 'px';
-            text.style.color = '#ff9900';
-            text.style.fontWeight = 'bold';
-            text.style.pointerEvents = 'none';
-            text.style.zIndex = '100';
-            document.body.appendChild(text);
-            
-            setTimeout(() => {
-                text.style.transform = 'translateY(-60px)';
-                text.style.opacity = '0';
-                text.style.transition = '0.6s';
-            }, 20);
-            setTimeout(() => text.remove(), 600);
+            // Har 10 ta tapda ma'lumotni botga yuborish (ixtiyoriy)
+            if (Math.round(balance * 100) % 10 === 0) {
+                tg.sendData(JSON.stringify({new_balance: balance.toFixed(2)}));
+            }
         });
+
+        function showSoon() {
+            tg.showAlert("Bu bo'lim tez kunda (Soon) ishga tushadi!");
+        }
     </script>
 </body>
 </html>
